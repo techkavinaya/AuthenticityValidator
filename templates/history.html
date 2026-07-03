@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">
+        My Document History
+    </h2>
+
+    {% if documents %}
+
+    <table class="table table-bordered table-striped table-hover">
+
+        <thead class="table-dark">
+
+            <tr>
+                <th>S.No</th>
+                <th>Filename</th>
+                <th>Plagiarism</th>
+                <th>AI Score</th>
+                <th>Grammar Errors</th>
+                <th>Readability</th>
+                <th>Authenticity</th>
+                <th>Actions</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for doc in documents %}
+
+            <tr>
+
+                <td>{{ loop.index }}</td>
+
+                <td>{{ doc.filename }}</td>
+
+                <td>{{ "%.2f"|format(doc.plagiarism_score or 0) }} %</td>
+
+                <td>{{ "%.2f"|format(doc.ai_score or 0) }} %</td>
+
+                <td>{{ doc.grammar_errors or 0 }}</td>
+
+                <td>{{ "%.2f"|format(doc.readability_score or 0) }}</td>
+
+                <td>
+
+                    {% if doc.authenticity_score >= 80 %}
+                        <span class="badge bg-success">
+                            {{ "%.2f"|format(doc.authenticity_score) }} %
+                        </span>
+                    {% elif doc.authenticity_score >= 50 %}
+                        <span class="badge bg-warning text-dark">
+                            {{ "%.2f"|format(doc.authenticity_score) }} %
+                        </span>
+                    {% else %}
+                        <span class="badge bg-danger">
+                            {{ "%.2f"|format(doc.authenticity_score) }} %
+                        </span>
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    <a href="/report/{{ doc.id }}" class="btn btn-info btn-sm">
+                        View Report
+                    </a>
+
+                    <a href="/delete/{{ doc.id }}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Delete this document?')">
+                        Delete
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <div class="alert alert-info text-center">
+        <h5>No documents uploaded yet.</h5>
+    </div>
+
+    {% endif %}
+
+    <div class="text-center mt-4">
+
+        <a href="/dashboard" class="btn btn-primary">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

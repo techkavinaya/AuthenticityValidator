@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Document Analysis</h2>
+
+<hr>
+
+<h4>{{ document.filename }}</h4>
+
+<h5>Plagiarism Score</h5>
+
+<div class="alert alert-warning">
+
+<h3>{{ document.plagiarism_score }} %</h3>
+
+</div>
+
+<h4>Plagiarism Score</h4>
+<p>{{ document.plagiarism_score }} %</p>
+
+<h4>AI Content Score</h4>
+<p>{{ document.ai_score }} %</p>
+
+<h4>Grammar Errors</h4>
+<p>{{ document.grammar_errors }}</p>
+
+<h4>Readability Score</h4>
+<p>{{ document.readability_score }}</p>
+
+<h4>Authenticity Score</h4>
+<p>{{ document.authenticity_score }} %</p>
+
+<h5>Extracted Text</h5>
+
+<div
+style="
+height:350px;
+overflow:auto;
+border:1px solid gray;
+padding:15px;
+">
+
+<pre>{{ document.extracted_text }}</pre>
+
+</div>
+
+<br>
+
+<a href="/dashboard"
+class="btn btn-primary">
+
+Dashboard
+
+</a>
+
+{% endblock %}

@@ -1,0 +1,333 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">
+        Admin Dashboard
+    </h2>
+
+    <!-- Statistics Cards -->
+
+    <div class="row">
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card border-primary shadow">
+
+                <div class="card-body text-center">
+
+                    <h5>Total Users</h5>
+
+                    <h2 class="text-primary">
+                        {{ total_users }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card border-success shadow">
+
+                <div class="card-body text-center">
+
+                    <h5>Total Documents</h5>
+
+                    <h2 class="text-success">
+                        {{ total_documents }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card border-dark shadow">
+
+                <div class="card-body text-center">
+
+                    <h5>Average Authenticity</h5>
+
+                    <h2 class="text-dark">
+
+                        {{ "%.2f"|format(avg_auth or 0) }} %
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Average Scores -->
+
+    <div class="card shadow mt-3">
+
+        <div class="card-header bg-info text-white">
+
+            <h4>Average Analysis Scores</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <tr>
+
+                    <th>Average Plagiarism</th>
+
+                    <td>
+
+                        {{ "%.2f"|format(avg_plagiarism or 0) }} %
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Average AI Score</th>
+
+                    <td>
+
+                        {{ "%.2f"|format(avg_ai or 0) }} %
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Average Authenticity</th>
+
+                    <td>
+
+                        {{ "%.2f"|format(avg_auth or 0) }} %
+
+                    </td>
+
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Best & Worst Documents -->
+
+    <div class="row mt-4">
+
+        <div class="col-md-6">
+
+            <div class="card shadow border-success">
+
+                <div class="card-header bg-success text-white">
+
+                    <h4>Best Document</h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    {% if best_document %}
+
+                    <p>
+
+                        <strong>Filename:</strong>
+
+                        {{ best_document.filename }}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Authenticity:</strong>
+
+                        {{ "%.2f"|format(best_document.authenticity_score or 0) }} %
+
+                    </p>
+
+                    <p>
+
+                        <strong>Plagiarism:</strong>
+
+                        {{ "%.2f"|format(best_document.plagiarism_score or 0) }} %
+
+                    </p>
+
+                    {% else %}
+
+                    <p>No documents available.</p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card shadow border-danger">
+
+                <div class="card-header bg-danger text-white">
+
+                    <h4>Worst Document</h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    {% if worst_document %}
+
+                    <p>
+
+                        <strong>Filename:</strong>
+
+                        {{ worst_document.filename }}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Authenticity:</strong>
+
+                        {{ "%.2f"|format(worst_document.authenticity_score or 0) }} %
+
+                    </p>
+
+                    <p>
+
+                        <strong>Plagiarism:</strong>
+
+                        {{ "%.2f"|format(worst_document.plagiarism_score or 0) }} %
+
+                    </p>
+
+                    {% else %}
+
+                    <p>No documents available.</p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Recent Uploads -->
+
+    <div class="card shadow mt-4">
+
+        <div class="card-header bg-secondary text-white">
+
+            <h4>Recent Uploads</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            {% if recent_documents %}
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>Filename</th>
+
+                        <th>Authenticity</th>
+
+                        <th>Plagiarism</th>
+
+                        <th>AI Score</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for doc in recent_documents %}
+
+                    <tr>
+
+                        <td>{{ loop.index }}</td>
+
+                        <td>{{ doc.filename }}</td>
+
+                        <td>
+
+                            {{ "%.2f"|format(doc.authenticity_score or 0) }} %
+
+                        </td>
+
+                        <td>
+
+                            {{ "%.2f"|format(doc.plagiarism_score or 0) }} %
+
+                        </td>
+
+                        <td>
+
+                            {{ "%.2f"|format(doc.ai_score or 0) }} %
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="alert alert-warning">
+
+                No uploaded documents found.
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- Back Button -->
+
+    <div class="text-center mt-4">
+
+        <a href="/dashboard" class="btn btn-primary">
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

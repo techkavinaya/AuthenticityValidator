@@ -1,0 +1,6 @@
+Flask
+Flask_SQLAlchemy
+Flask_Login
+Werkzeug
+PyPDF2
+python-docx
